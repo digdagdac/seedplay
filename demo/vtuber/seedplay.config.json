@@ -1,0 +1,9 @@
+{
+  "adapter": "probe-adapter.cjs",
+  "policies": {
+    "careful": { "type": "scripted", "module": "personas.cjs", "params": { "persona": "careful" }, "description": "The game's own test bot (verify-core careful)" },
+    "trend": { "type": "scripted", "module": "personas.cjs", "params": { "persona": "trend" }, "description": "Follows the market trend with the best-fit concept; invests" }
+  },
+  "defaults": { "policies": ["random", "greedy", "careful", "trend"], "seeds": 1000, "seedPrefix": "STUDIO-" },
+  "limits": { "episodeTimeoutMs": 120000 }
+}

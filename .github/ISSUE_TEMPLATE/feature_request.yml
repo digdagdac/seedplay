@@ -1,0 +1,26 @@
+name: Feature or metric idea
+description: Propose a feature, metric, policy, report view or MCP tool.
+labels: [enhancement]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Designer question or problem
+      description: What balance/pacing question can't you answer today? (e.g. "is the mid-game shop ever used?")
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposal
+      description: What should SeedPlay compute or do? Inputs, outputs, where it appears (CLI, report, MCP).
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives / prior art
+  - type: checkboxes
+    id: help
+    attributes:
+      label: Contribution
+      options:
+        - label: I'd like to implement this myself

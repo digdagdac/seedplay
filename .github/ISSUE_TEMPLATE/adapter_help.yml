@@ -1,0 +1,23 @@
+name: Adapter help (my game)
+description: Ask how to map your game onto Sim Protocol v0 (stages, macros, action caps, determinism).
+labels: [adapter, question]
+body:
+  - type: textarea
+    id: game
+    attributes:
+      label: Your game
+      description: Genre, language/engine, turn structure, roughly how many choices per turn. Link if public.
+    validations:
+      required: true
+  - type: textarea
+    id: issue
+    attributes:
+      label: Where are you stuck?
+      description: e.g. too many actions per turn, randomness not seeded, state is mutated, rules depend on the engine.
+    validations:
+      required: true
+  - type: textarea
+    id: doctor
+    attributes:
+      label: "`seedplay doctor` output (if you have an adapter)"
+      render: text

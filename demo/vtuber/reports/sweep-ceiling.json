@@ -1,0 +1,297 @@
+{
+  "seedplay": {
+    "format": 1,
+    "kind": "sweep"
+  },
+  "createdAt": "2026-12-06T03:04:53.261Z",
+  "game": {
+    "id": "vtuber-small-station",
+    "name": "작은 방송국 (probe)",
+    "version": "core-v4-probe",
+    "protocol": "seedplay/v0"
+  },
+  "policies": [
+    "careful",
+    "trend"
+  ],
+  "seeds": {
+    "prefix": "STUDIO-",
+    "from": 1,
+    "count": 100
+  },
+  "swept": [
+    "tierCeilingScale",
+    "tierNeedScale"
+  ],
+  "mode": "grid",
+  "timing": {
+    "ms": 41401,
+    "points": 6
+  },
+  "rows": [
+    {
+      "point": {
+        "tierCeilingScale": 1,
+        "tierNeedScale": 1
+      },
+      "params": {
+        "tierCeilingScale": 1,
+        "tierNeedScale": 1,
+        "leapCostScale": 1,
+        "liveFans": 0.05,
+        "autoScore": 0.5
+      },
+      "headline": {
+        "careful": {
+          "scoreMean": 8196.08,
+          "scoreP50": 8194.5,
+          "failureRate": 0,
+          "topEnding": "moka 1",
+          "changeRate": 0.5341,
+          "changeRateLate": 0.5663,
+          "stagnantRatio": 0.1144,
+          "stagnantLate": 0.2221,
+          "winShare": 0,
+          "errors": 0
+        },
+        "trend": {
+          "scoreMean": 71302.4,
+          "scoreP50": 72493,
+          "failureRate": 0,
+          "topEnding": "moka 1",
+          "changeRate": 0.8418,
+          "changeRateLate": 0.8505,
+          "stagnantRatio": 0.1477,
+          "stagnantLate": 0.2326,
+          "winShare": 1,
+          "errors": 0
+        }
+      },
+      "dominance": {
+        "top": "trend",
+        "dominant": true
+      },
+      "unreached": 19
+    },
+    {
+      "point": {
+        "tierCeilingScale": 1,
+        "tierNeedScale": 0.7
+      },
+      "params": {
+        "tierCeilingScale": 1,
+        "tierNeedScale": 0.7,
+        "leapCostScale": 1,
+        "liveFans": 0.05,
+        "autoScore": 0.5
+      },
+      "headline": {
+        "careful": {
+          "scoreMean": 8196.08,
+          "scoreP50": 8194.5,
+          "failureRate": 0,
+          "topEnding": "moka 1",
+          "changeRate": 0.5341,
+          "changeRateLate": 0.5663,
+          "stagnantRatio": 0.1144,
+          "stagnantLate": 0.2221,
+          "winShare": 0,
+          "errors": 0
+        },
+        "trend": {
+          "scoreMean": 95860.13,
+          "scoreP50": 90060.5,
+          "failureRate": 0,
+          "topEnding": "moka 1",
+          "changeRate": 0.8423,
+          "changeRateLate": 0.8511,
+          "stagnantRatio": 0.1241,
+          "stagnantLate": 0.2095,
+          "winShare": 1,
+          "errors": 0
+        }
+      },
+      "dominance": {
+        "top": "trend",
+        "dominant": true
+      },
+      "unreached": 19
+    },
+    {
+      "point": {
+        "tierCeilingScale": 1.5,
+        "tierNeedScale": 1
+      },
+      "params": {
+        "tierCeilingScale": 1.5,
+        "tierNeedScale": 1,
+        "leapCostScale": 1,
+        "liveFans": 0.05,
+        "autoScore": 0.5
+      },
+      "headline": {
+        "careful": {
+          "scoreMean": 9580.3,
+          "scoreP50": 9639.5,
+          "failureRate": 0,
+          "topEnding": "moka 1",
+          "changeRate": 0.5344,
+          "changeRateLate": 0.5674,
+          "stagnantRatio": 0.1403,
+          "stagnantLate": 0.2795,
+          "winShare": 0,
+          "errors": 0
+        },
+        "trend": {
+          "scoreMean": 114925.72,
+          "scoreP50": 115561,
+          "failureRate": 0,
+          "topEnding": "moka 1",
+          "changeRate": 0.8418,
+          "changeRateLate": 0.8489,
+          "stagnantRatio": 0.1218,
+          "stagnantLate": 0.1984,
+          "winShare": 1,
+          "errors": 0
+        }
+      },
+      "dominance": {
+        "top": "trend",
+        "dominant": true
+      },
+      "unreached": 19
+    },
+    {
+      "point": {
+        "tierCeilingScale": 1.5,
+        "tierNeedScale": 0.7
+      },
+      "params": {
+        "tierCeilingScale": 1.5,
+        "tierNeedScale": 0.7,
+        "leapCostScale": 1,
+        "liveFans": 0.05,
+        "autoScore": 0.5
+      },
+      "headline": {
+        "careful": {
+          "scoreMean": 9580.3,
+          "scoreP50": 9639.5,
+          "failureRate": 0,
+          "topEnding": "moka 1",
+          "changeRate": 0.5344,
+          "changeRateLate": 0.5674,
+          "stagnantRatio": 0.1403,
+          "stagnantLate": 0.2795,
+          "winShare": 0,
+          "errors": 0
+        },
+        "trend": {
+          "scoreMean": 145454.12,
+          "scoreP50": 130483,
+          "failureRate": 0,
+          "topEnding": "moka 1",
+          "changeRate": 0.8415,
+          "changeRateLate": 0.8495,
+          "stagnantRatio": 0.1036,
+          "stagnantLate": 0.1774,
+          "winShare": 1,
+          "errors": 0
+        }
+      },
+      "dominance": {
+        "top": "trend",
+        "dominant": true
+      },
+      "unreached": 19
+    },
+    {
+      "point": {
+        "tierCeilingScale": 2,
+        "tierNeedScale": 1
+      },
+      "params": {
+        "tierCeilingScale": 2,
+        "tierNeedScale": 1,
+        "leapCostScale": 1,
+        "liveFans": 0.05,
+        "autoScore": 0.5
+      },
+      "headline": {
+        "careful": {
+          "scoreMean": 11232.11,
+          "scoreP50": 11181.5,
+          "failureRate": 0,
+          "topEnding": "moka 1",
+          "changeRate": 0.5344,
+          "changeRateLate": 0.5674,
+          "stagnantRatio": 0.149,
+          "stagnantLate": 0.3021,
+          "winShare": 0,
+          "errors": 0
+        },
+        "trend": {
+          "scoreMean": 151050.29,
+          "scoreP50": 146106,
+          "failureRate": 0,
+          "topEnding": "moka 1",
+          "changeRate": 0.8418,
+          "changeRateLate": 0.8484,
+          "stagnantRatio": 0.11,
+          "stagnantLate": 0.1842,
+          "winShare": 1,
+          "errors": 0
+        }
+      },
+      "dominance": {
+        "top": "trend",
+        "dominant": true
+      },
+      "unreached": 19
+    },
+    {
+      "point": {
+        "tierCeilingScale": 2,
+        "tierNeedScale": 0.7
+      },
+      "params": {
+        "tierCeilingScale": 2,
+        "tierNeedScale": 0.7,
+        "leapCostScale": 1,
+        "liveFans": 0.05,
+        "autoScore": 0.5
+      },
+      "headline": {
+        "careful": {
+          "scoreMean": 11232.11,
+          "scoreP50": 11181.5,
+          "failureRate": 0,
+          "topEnding": "moka 1",
+          "changeRate": 0.5344,
+          "changeRateLate": 0.5674,
+          "stagnantRatio": 0.149,
+          "stagnantLate": 0.3021,
+          "winShare": 0,
+          "errors": 0
+        },
+        "trend": {
+          "scoreMean": 184676.82,
+          "scoreP50": 165336,
+          "failureRate": 0,
+          "topEnding": "moka 1",
+          "changeRate": 0.8423,
+          "changeRateLate": 0.8505,
+          "stagnantRatio": 0.0944,
+          "stagnantLate": 0.1626,
+          "winShare": 1,
+          "errors": 0
+        }
+      },
+      "dominance": {
+        "top": "trend",
+        "dominant": true
+      },
+      "unreached": 19
+    }
+  ]
+}

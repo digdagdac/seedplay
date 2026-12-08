@@ -1,0 +1,25 @@
+{
+  "adapter": "adapter.js",
+  "policies": {
+    "steady": {
+      "type": "scripted",
+      "module": "policies/persona.js",
+      "description": "Rotates dishes, rests when tired, buys an oven when cash allows.",
+      "params": { "rotate": true, "favorite": "noodle", "restBelow": 35, "buyOvenAbove": 160 }
+    },
+    "skewer-spam": {
+      "type": "scripted",
+      "module": "policies/persona.js",
+      "description": "Same schedule as steady, but sells skewers every night.",
+      "params": { "rotate": false, "favorite": "skewer", "restBelow": 35, "buyOvenAbove": 160 }
+    }
+  },
+  "defaults": {
+    "policies": ["random", "greedy", "steady", "skewer-spam"],
+    "seeds": 200,
+    "seedPrefix": "lm-"
+  },
+  "limits": {
+    "episodeTimeoutMs": 20000
+  }
+}

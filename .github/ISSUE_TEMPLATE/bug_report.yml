@@ -1,0 +1,35 @@
+name: Bug report
+description: Something in SeedPlay behaves wrongly (CLI, metrics, reports, MCP, doctor).
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for the report. Security problems: do **not** file here — see SECURITY.md.
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened, and what did you expect?
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: Steps to reproduce
+      description: Exact command(s). If possible, reproduce with `examples/toy-market` or a minimal adapter.
+      render: sh
+    validations:
+      required: true
+  - type: textarea
+    id: output
+    attributes:
+      label: Output / `doctor` result
+      description: Paste the relevant output. Remove private paths or game data you cannot share.
+      render: text
+  - type: input
+    id: env
+    attributes:
+      label: Environment
+      placeholder: "SeedPlay commit abc1234, Node 22.x, Windows 11 / macOS / Linux, MCP client (if any)"
+    validations:
+      required: true

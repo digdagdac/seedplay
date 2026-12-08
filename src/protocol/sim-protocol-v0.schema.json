@@ -1,0 +1,136 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/digdagdac/seedplay/schema/sim-protocol-v0.json",
+  "title": "SeedPlay Sim Protocol v0",
+  "description": "Values exchanged between the SeedPlay harness and a game rules adapter. See docs/protocol.md.",
+  "$defs": {
+    "id": { "type": "string", "minLength": 1, "maxLength": 64, "pattern": "^[A-Za-z0-9_.:@+\\-]+$" },
+    "GameSpec": {
+      "type": "object",
+      "required": ["protocol", "id", "version", "stages", "stats"],
+      "properties": {
+        "protocol": { "const": "seedplay/v0" },
+        "id": { "$ref": "#/$defs/id" },
+        "name": { "type": "string", "maxLength": 80 },
+        "version": { "type": "string", "minLength": 1, "maxLength": 32 },
+        "maxActions": { "type": "integer", "minimum": 1, "maximum": 64, "default": 64 },
+        "maxTurns": { "type": "integer", "minimum": 1, "maximum": 100000 },
+        "maxDecisionsPerTurn": { "type": "integer", "minimum": 1, "maximum": 10000, "default": 64 },
+        "maxStepsPerEpisode": { "type": "integer", "minimum": 1, "maximum": 10000000, "default": 100000 },
+        "stages": {
+          "type": "array", "minItems": 1, "maxItems": 64,
+          "items": {
+            "type": "object", "required": ["id"],
+            "properties": {
+              "id": { "$ref": "#/$defs/id" },
+              "label": { "type": "string", "maxLength": 80 },
+              "maxActions": { "type": "integer", "minimum": 1, "maximum": 64 },
+              "perTurn": { "type": "boolean", "description": "Occurs at most once per turn; used by decision-change metrics." }
+            }
+          }
+        },
+        "stats": {
+          "type": "array", "minItems": 1, "maxItems": 32,
+          "items": {
+            "type": "object", "required": ["id"],
+            "properties": {
+              "id": { "$ref": "#/$defs/id" },
+              "label": { "type": "string", "maxLength": 80 },
+              "primary": { "type": "boolean" }
+            }
+          }
+        },
+        "endings": {
+          "type": "array", "maxItems": 256,
+          "items": {
+            "type": "object", "required": ["id"],
+            "properties": {
+              "id": { "$ref": "#/$defs/id" },
+              "label": { "type": "string", "maxLength": 80 },
+              "failure": { "type": "boolean" }
+            }
+          }
+        },
+        "paramsSchema": { "type": "object" },
+        "scenarioSchema": { "type": "object" },
+        "metrics": {
+          "type": "object",
+          "properties": {
+            "primary": { "type": "string" },
+            "score": { "type": "string", "description": "Stat id, or \"outcome.score\"." },
+            "stagnantDelta": { "type": "number", "minimum": 0 },
+            "changeStages": { "type": "array", "items": { "type": "string" } },
+            "window": { "type": "integer", "minimum": 2, "maximum": 64 }
+          }
+        },
+        "greedy": {
+          "type": "object",
+          "properties": {
+            "objective": { "type": "object", "additionalProperties": { "type": "number" } },
+            "tagPriority": { "type": "array", "items": { "type": "string" } },
+            "maxBranch": { "type": "integer", "minimum": 1, "maximum": 64 }
+          }
+        }
+      }
+    },
+    "Action": {
+      "type": "object",
+      "required": ["id", "label"],
+      "properties": {
+        "id": { "$ref": "#/$defs/id" },
+        "label": { "type": "string", "maxLength": 80 },
+        "macro": { "type": "boolean" },
+        "tags": { "type": "array", "maxItems": 16, "items": { "type": "string", "maxLength": 32 } }
+      }
+    },
+    "Decision": {
+      "type": "object",
+      "required": ["stage", "turn", "actions"],
+      "properties": {
+        "stage": { "$ref": "#/$defs/id" },
+        "turn": { "type": "integer", "minimum": 0 },
+        "actions": { "type": "array", "minItems": 1, "maxItems": 64, "items": { "$ref": "#/$defs/Action" } },
+        "defaultActionId": { "$ref": "#/$defs/id" },
+        "prompt": { "type": "string", "maxLength": 400 }
+      }
+    },
+    "GameEvent": {
+      "type": "object",
+      "required": ["id"],
+      "properties": {
+        "id": { "$ref": "#/$defs/id" },
+        "kind": { "type": "string", "maxLength": 32 },
+        "text": { "type": "string", "maxLength": 400 }
+      }
+    },
+    "Outcome": {
+      "type": "object",
+      "required": ["id"],
+      "properties": {
+        "id": { "$ref": "#/$defs/id" },
+        "failed": { "type": "boolean" },
+        "cause": { "type": "string", "maxLength": 64 },
+        "score": { "type": "number" },
+        "label": { "type": "string", "maxLength": 80 }
+      }
+    },
+    "StepResult": {
+      "type": "object",
+      "required": ["state"],
+      "properties": {
+        "state": {},
+        "events": { "type": "array", "maxItems": 64, "items": { "$ref": "#/$defs/GameEvent" } },
+        "terminal": { "type": "boolean" },
+        "outcome": { "$ref": "#/$defs/Outcome" }
+      }
+    },
+    "Observation": {
+      "type": "object",
+      "required": ["stats"],
+      "properties": {
+        "stats": { "type": "object", "additionalProperties": { "type": "number" } },
+        "tags": { "type": "array", "maxItems": 32, "items": { "type": "string", "maxLength": 64 } }
+      }
+    }
+  }
+}

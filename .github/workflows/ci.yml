@@ -1,0 +1,32 @@
+name: ci
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  test:
+    # Only our own code and the MIT toy game run here, so fork PRs are safe without secrets.
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+        node: [22, 24]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: ${{ matrix.node }}
+          cache: npm
+      # Dev dependencies only (no runtime deps): the official MCP SDK client for the conformance test
+      # and TypeScript for the public-types consumer check. Lockfile-pinned.
+      - run: npm ci
+      # Includes: worker_threads loading ESM/CJS/UMD adapters, terminate() on an infinite loop,
+      # Windows path containment (junctions), MCP response-size limits, MCP conformance with the official
+      # SDK client over stdio, strict NodeNext TypeScript consumer of the public types.
+      - run: npm test
+      - run: node bin/seedplay.js doctor --project examples/toy-market --seeds 200

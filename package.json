@@ -1,0 +1,52 @@
+{
+  "name": "seedplay",
+  "version": "0.1.0-dev",
+  "description": "Headless, seed-reproducible balance and playtest harness for turn-based sim games. Runs your real rule code thousands of times and reports balance, pacing and dominant strategies; AI agents can drive it over MCP.",
+  "license": "MIT",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "bin": {
+    "seedplay": "bin/seedplay.js"
+  },
+  "exports": {
+    ".": {
+      "types": "./types/index.d.ts",
+      "default": "./src/index.js"
+    },
+    "./sdk": {
+      "types": "./types/sdk.d.ts",
+      "default": "./src/sdk/index.js"
+    },
+    "./schema": "./src/protocol/sim-protocol-v0.schema.json"
+  },
+  "types": "./types/index.d.ts",
+  "files": [
+    "bin",
+    "src",
+    "types",
+    "examples",
+    "docs/protocol.md",
+    "LICENSE",
+    "README.md"
+  ],
+  "scripts": {
+    "test": "node --test --test-concurrency=1 \"test/*.test.js\"",
+    "doctor:toy": "node bin/seedplay.js doctor --project examples/toy-market",
+    "run:toy": "node bin/seedplay.js run --project examples/toy-market --seeds 200"
+  },
+  "keywords": [
+    "game-balance",
+    "playtest",
+    "simulation",
+    "mcp",
+    "monte-carlo",
+    "game-design"
+  ],
+  "devDependencies": {
+    "@modelcontextprotocol/sdk": "1.32.2",
+    "typescript": "5.9.3"
+  }
+}
