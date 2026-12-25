@@ -3,7 +3,7 @@ import { summarize } from '../metrics/summary.js';
 import { publicSpec } from './engine.js';
 
 export const RESULT_FORMAT = 1;
-export const SEEDPLAY_VERSION = '0.1.0-dev';
+export const SEEDPLAY_VERSION = '0.1.0';
 
 /** Build the result JSON from a batch. `extra` may add metrics (milestone 2). */
 export function buildResult(batch, { label, extra } = {}) {

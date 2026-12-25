@@ -7,7 +7,9 @@ First SeedPlay case study. The game is [digdagdac/vtuber-management-prototype](h
 
 This folder keeps the earlier **probe** setup (`probe-adapter.cjs`), which loads the game's rule modules
 read-only from a checkout and applies params by overwriting exported objects. It is used by an optional
-test (`SEEDPLAY_VTUBER_ROOT`). New work should use the game repository's own adapter:
+test (`SEEDPLAY_VTUBER_ROOT`). New work should use the game repository's own adapter
+(`<seedplay>` is a SeedPlay clone; with the npm package, write `npx seedplay` instead of
+`node <seedplay>/bin/seedplay.js`):
 
 ```sh
 git clone https://github.com/digdagdac/vtuber-management-prototype vt && cd vt
