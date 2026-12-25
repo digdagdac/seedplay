@@ -35,6 +35,7 @@
     "src",
     "types",
     "examples",
+    "!examples/**/.seedplay",
     "docs/protocol.md",
     "LICENSE",
     "README.md"
