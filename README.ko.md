@@ -9,8 +9,8 @@
 
 ![토이 게임 밸런스 리포트: 정책별 핵심 수치와 진행 곡선](docs/demo/toy-market-report.png)
 
-> **상태:** v0.1 초기 단계입니다. Node 22 이상, 런타임 의존성 없음, MIT 라이선스입니다. 아직 npm에
-> 올리지 않았으므로 clone한 뒤 `node bin/seedplay.js …`로 실행합니다. CI는 Linux, macOS, Windows ×
+> **상태:** v0.1 초기 단계입니다. Node 22 이상, 런타임 의존성 없음, MIT 라이선스입니다. npm 패키지
+> 이름은 [`seedplay`](https://www.npmjs.com/package/seedplay)입니다. CI는 Linux, macOS, Windows ×
 > Node 22·24에서 돕니다.
 
 ## 왜 만들었나
@@ -29,27 +29,29 @@
 
 ## 60초 빠른 시작
 
-Node 22 이상이 필요하고 따로 설치할 것은 없습니다.
+Node 22 이상이 필요합니다. 아래에서 쓰는 토이 게임은 패키지에 들어 있습니다.
 
 ```sh
-git clone https://github.com/digdagdac/seedplay && cd seedplay
-node bin/seedplay.js doctor --project examples/toy-market          # 결정성, 프로토콜, 행동 상한, 불변성 검사
-node bin/seedplay.js run    --project examples/toy-market --seeds 1000
+mkdir seedplay-demo
+cd seedplay-demo
+npm init -y
+npm install seedplay
+npx seedplay doctor --project node_modules/seedplay/examples/toy-market          # 결정성, 프로토콜, 행동 상한, 불변성 검사
+npx seedplay run    --project node_modules/seedplay/examples/toy-market --seeds 1000
 ```
 
-`run`은 요약을 출력하고 `examples/toy-market/.seedplay/results/<이름>.json`과 함께 `.seedplay/reports/`
+`run`은 요약을 출력하고 `node_modules/seedplay/examples/toy-market/.seedplay/results/<이름>.json`과 함께 `.seedplay/reports/`
 아래에 단일 파일 HTML 리포트(inline SVG, 외부 요청 없음)와 Markdown 요약을 씁니다. 1,000 seed × 정책
 4개가 노트북에서 1초 안팎에 끝납니다.
 
 일부러 심은 익스플로잇을 찾는 실행과, 같은 seed로 수정 전후를 비교하는 실행입니다.
 
 ```sh
-node bin/seedplay.js run --project examples/toy-market --seeds 1000 --param exploit=true --out rigged   # 특정 페르소나가 지배 전략으로 표시됨
-node bin/seedplay.js run --project examples/toy-market --seeds 500 --out before
-node bin/seedplay.js run --project examples/toy-market --seeds 500 --param dishFatigue=0.3 --out after
-node bin/seedplay.js compare examples/toy-market/.seedplay/results/before.json \
-                             examples/toy-market/.seedplay/results/after.json --project examples/toy-market
-node bin/seedplay.js sweep --project examples/toy-market --grid dishFatigue=0,0.1,0.2,0.3 --seeds 100
+npx seedplay run --project node_modules/seedplay/examples/toy-market --seeds 1000 --param exploit=true --out rigged   # 특정 페르소나가 지배 전략으로 표시됨
+npx seedplay run --project node_modules/seedplay/examples/toy-market --seeds 500 --out before
+npx seedplay run --project node_modules/seedplay/examples/toy-market --seeds 500 --param dishFatigue=0.3 --out after
+npx seedplay compare node_modules/seedplay/examples/toy-market/.seedplay/results/before.json node_modules/seedplay/examples/toy-market/.seedplay/results/after.json --project node_modules/seedplay/examples/toy-market
+npx seedplay sweep --project node_modules/seedplay/examples/toy-market --grid "dishFatigue=0,0.1,0.2,0.3" --seeds 100
 ```
 
 ## 내 게임에 붙이기
@@ -68,9 +70,8 @@ node bin/seedplay.js sweep --project examples/toy-market --grid dishFatigue=0,0.
    }
    ```
 
-3. `node <seedplay>/bin/seedplay.js doctor --project .`를 먼저 돌리고, 그다음 `run`, `sweep`,
-   `compare`를 씁니다(로컬 PATH에 `seedplay` 명령을 올리고 싶으면 SeedPlay clone 폴더에서
-   `npm link`를 실행할 수 있습니다). 어댑터는 ESM, CommonJS, UMD 모두 됩니다. 기본 정책은 `random`,
+3. 게임 폴더에서 `npm install --save-dev seedplay`로 설치하고 `npx seedplay doctor --project .`를 먼저
+   돌린 다음 `run`, `sweep`, `compare`를 씁니다. 어댑터는 ESM, CommonJS, UMD 모두 됩니다. 기본 정책은 `random`,
    `greedy`(한 턴 앞을 보는 탐색, `maxBranch` 기본값 16·최대 64까지 설정 가능), `greedy:macro`입니다.
    scripted 페르소나는 `choose(ctx)`를 export하는 일반 JS 모듈입니다.
 
@@ -84,48 +85,49 @@ node bin/seedplay.js sweep --project examples/toy-market --grid dishFatigue=0,0.
 
 ## AI 에이전트 (MCP)
 
-`node <seedplay>/bin/seedplay.js mcp --project <dir>`는 MCP stdio 서버(MCP 2025-06-18)입니다.
+`npx -y seedplay mcp --project <dir>`는 MCP stdio 서버(MCP 2025-06-18)입니다.
 도구는 `describe_game`, `run_batch`, `sweep`, `compare_results`, `get_report`, `play_start`,
 `play_step`, `play_end`입니다. 도구 결과 텍스트는 JSON-RPC 래퍼 여유를 두고 JSON 이스케이프 기준
 18,000바이트 예산으로 잘라 20,000바이트 아래로 유지하며, `play_step`은 행동을 20개씩 페이지로 나눠
 매크로부터 보여 줍니다.
 
-npm 배포 전에는 클라이언트가 clone한 경로(아래 `<seedplay>`)를 가리키게 하고, 게임 폴더에서 시작하게
-합니다. 클라이언트가 다른 위치에서 서버를 띄운다면 `.` 대신 프로젝트 절대경로를 씁니다.
+`npx -y`는 게임 폴더에 설치된 버전을 쓰고, 없으면 처음 실행할 때 내려받습니다. 클라이언트는 게임 폴더에서
+시작하고, 다른 위치에서 서버를 띄운다면 `.` 대신 프로젝트 절대경로를 씁니다. Windows에서 클라이언트가
+`npx`를 실행하지 못하면 명령을 `cmd`로 바꾸고 인자 앞에 `"/c", "npx"`를 넣습니다.
 
 **Claude Code** — 프로젝트의 `.mcp.json`(Grok Build도 읽습니다) 또는
-`claude mcp add seedplay -- node <seedplay>/bin/seedplay.js mcp --project .`
+`claude mcp add seedplay -- npx -y seedplay mcp --project .`
 
 ```json
-{ "mcpServers": { "seedplay": { "command": "node", "args": ["<seedplay>/bin/seedplay.js", "mcp", "--project", "."] } } }
+{ "mcpServers": { "seedplay": { "command": "npx", "args": ["-y", "seedplay", "mcp", "--project", "."] } } }
 ```
 
 **Codex CLI** — `~/.codex/config.toml`
 
 ```toml
 [mcp_servers.seedplay]
-command = "node"
-args = ["<seedplay>/bin/seedplay.js", "mcp", "--project", "."]
+command = "npx"
+args = ["-y", "seedplay", "mcp", "--project", "."]
 ```
 
 **Gemini CLI** — `.gemini/settings.json`
 
 ```json
-{ "mcpServers": { "seedplay": { "command": "node", "args": ["<seedplay>/bin/seedplay.js", "mcp", "--project", "."] } } }
+{ "mcpServers": { "seedplay": { "command": "npx", "args": ["-y", "seedplay", "mcp", "--project", "."] } } }
 ```
 
 **Cursor** — `.cursor/mcp.json`
 
 ```json
-{ "mcpServers": { "seedplay": { "command": "node", "args": ["<seedplay>/bin/seedplay.js", "mcp", "--project", "${workspaceFolder}"] } } }
+{ "mcpServers": { "seedplay": { "command": "npx", "args": ["-y", "seedplay", "mcp", "--project", "${workspaceFolder}"] } } }
 ```
 
 **Grok Build** — `.grok/config.toml`(프로젝트 범위, 폴더를 신뢰한 뒤에 적용됩니다)
 
 ```toml
 [mcp_servers.seedplay]
-command = "node"
-args = ["<seedplay>/bin/seedplay.js", "mcp", "--project", "."]
+command = "npx"
+args = ["-y", "seedplay", "mcp", "--project", "."]
 startup_timeout_sec = 120
 ```
 
@@ -173,7 +175,7 @@ vanilla JS로 만든 경영 게임입니다(40분기, 일정, 스태프, 프로�
   호스트는 v0.2 계획입니다.
 - **봇은 사람이 아닙니다.** `greedy`는 한 턴 앞만 보고 느릴 수 있습니다(VTuber 게임에서 판당 약 15초).
   페르소나의 품질은 작성한 만큼입니다. 지표는 원인 후보를 짚을 뿐 재미를 판정하지 않습니다.
-- **아직 npm에 없습니다.** API는 초기(`0.x`)이고, 개인이 시간을 쪼개 관리하는 작은 프로젝트입니다.
+- **API는 초기(`0.x`) 단계**이고, 개인이 시간을 쪼개 관리하는 작은 프로젝트입니다.
 
 ## 신뢰 경계
 
@@ -212,6 +214,8 @@ SeedPlay는 **프로젝트의 코드를 실행합니다**(어댑터, scripted �
 보세요. [행동 강령](CODE_OF_CONDUCT.md)을 지켜 주세요.
 
 ```sh
+git clone https://github.com/digdagdac/seedplay
+cd seedplay
 npm ci     # 개발 의존성만 설치(적합성 테스트용 공식 MCP SDK 클라이언트, 타입 검사용 TypeScript)
 npm test
 ```

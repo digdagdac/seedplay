@@ -25,7 +25,7 @@ async function connect() {
 test('R1: official MCP SDK client: initialize, tools/list, tools/call, ping and error codes over stdio', async () => {
   const client = await connect();
   try {
-    assert.deepEqual(client.getServerVersion(), { name: 'seedplay', version: '0.1.0-dev' });
+    assert.deepEqual(client.getServerVersion(), { name: 'seedplay', version: '0.1.0' });
     assert.deepEqual(client.getServerCapabilities(), { tools: { listChanged: false } });
     assert.match(client.getInstructions(), /describe_game/);
     assert.deepEqual(await client.ping(), {});

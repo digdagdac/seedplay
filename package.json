@@ -1,9 +1,16 @@
 {
   "name": "seedplay",
-  "version": "0.1.0-dev",
+  "version": "0.1.0",
   "description": "Headless, seed-reproducible balance and playtest harness for turn-based sim games. Runs your real rule code thousands of times and reports balance, pacing and dominant strategies; AI agents can drive it over MCP.",
   "license": "MIT",
-  "private": true,
+  "homepage": "https://github.com/digdagdac/seedplay#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/digdagdac/seedplay.git"
+  },
+  "bugs": {
+    "url": "https://github.com/digdagdac/seedplay/issues"
+  },
   "type": "module",
   "engines": {
     "node": ">=22"
@@ -28,6 +35,7 @@
     "src",
     "types",
     "examples",
+    "!examples/**/.seedplay",
     "docs/protocol.md",
     "LICENSE",
     "README.md"

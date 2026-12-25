@@ -3,15 +3,15 @@
 **Run your turn-based sim's real rule code thousands of times from fixed seeds, and get a balance
 report — or let an AI agent run the experiments over MCP.**
 
-[한국어 README](README.ko.md) · [Design](docs/design.md) · [Protocol](docs/protocol.md) ·
+[한국어 README](https://github.com/digdagdac/seedplay/blob/main/README.ko.md) · [Design](https://github.com/digdagdac/seedplay/blob/main/docs/design.md) · [Protocol](https://github.com/digdagdac/seedplay/blob/main/docs/protocol.md) ·
 [Sample report](https://htmlpreview.github.io/?https://github.com/digdagdac/seedplay/blob/main/docs/demo/toy-market-report.html)
-([HTML](docs/demo/toy-market-report.html)) ·
-[Contributing](CONTRIBUTING.md)
+([HTML](https://github.com/digdagdac/seedplay/blob/main/docs/demo/toy-market-report.html)) ·
+[Contributing](https://github.com/digdagdac/seedplay/blob/main/CONTRIBUTING.md)
 
-![Balance report for the toy game: key numbers per policy and progress curves](docs/demo/toy-market-report.png)
+![Balance report for the toy game: key numbers per policy and progress curves](https://raw.githubusercontent.com/digdagdac/seedplay/main/docs/demo/toy-market-report.png)
 
-> **Status:** v0.1, early. Node ≥ 22, no runtime dependencies, MIT. Not on npm yet — run it from a
-> clone (`node bin/seedplay.js …`). CI: Linux, macOS, Windows × Node 22 and 24.
+> **Status:** v0.1, early. Node ≥ 22, no runtime dependencies, MIT. On npm as
+> [`seedplay`](https://www.npmjs.com/package/seedplay). CI: Linux, macOS, Windows × Node 22 and 24.
 
 ## Why
 
@@ -30,27 +30,29 @@ means balancing a copy that drifts from the code you ship. SeedPlay runs **the g
 
 ## 60-second quickstart
 
-Requires Node 22 or newer. Nothing to install.
+Requires Node 22 or newer. The package includes the toy game used below.
 
 ```sh
-git clone https://github.com/digdagdac/seedplay && cd seedplay
-node bin/seedplay.js doctor --project examples/toy-market          # determinism, protocol, caps, immutability
-node bin/seedplay.js run    --project examples/toy-market --seeds 1000
+mkdir seedplay-demo
+cd seedplay-demo
+npm init -y
+npm install seedplay
+npx seedplay doctor --project node_modules/seedplay/examples/toy-market          # determinism, protocol, caps, immutability
+npx seedplay run    --project node_modules/seedplay/examples/toy-market --seeds 1000
 ```
 
-`run` prints a summary and writes `examples/toy-market/.seedplay/results/<name>.json` plus a
+`run` prints a summary and writes `node_modules/seedplay/examples/toy-market/.seedplay/results/<name>.json` plus a
 single-file HTML report (inline SVG, no external requests) and a Markdown summary under
 `.seedplay/reports/`. 1,000 seeds × 4 policies take about a second on a laptop.
 
 A planted exploit, and a before/after on the same seeds:
 
 ```sh
-node bin/seedplay.js run --project examples/toy-market --seeds 1000 --param exploit=true --out rigged   # one persona becomes dominant and is flagged
-node bin/seedplay.js run --project examples/toy-market --seeds 500 --out before
-node bin/seedplay.js run --project examples/toy-market --seeds 500 --param dishFatigue=0.3 --out after
-node bin/seedplay.js compare examples/toy-market/.seedplay/results/before.json \
-                             examples/toy-market/.seedplay/results/after.json --project examples/toy-market
-node bin/seedplay.js sweep --project examples/toy-market --grid dishFatigue=0,0.1,0.2,0.3 --seeds 100
+npx seedplay run --project node_modules/seedplay/examples/toy-market --seeds 1000 --param exploit=true --out rigged   # one persona becomes dominant and is flagged
+npx seedplay run --project node_modules/seedplay/examples/toy-market --seeds 500 --out before
+npx seedplay run --project node_modules/seedplay/examples/toy-market --seeds 500 --param dishFatigue=0.3 --out after
+npx seedplay compare node_modules/seedplay/examples/toy-market/.seedplay/results/before.json node_modules/seedplay/examples/toy-market/.seedplay/results/after.json --project node_modules/seedplay/examples/toy-market
+npx seedplay sweep --project node_modules/seedplay/examples/toy-market --grid "dishFatigue=0,0.1,0.2,0.3" --seeds 100
 ```
 
 ## Use it on your game
@@ -58,7 +60,7 @@ node bin/seedplay.js sweep --project examples/toy-market --grid dishFatigue=0,0.
 1. **Write an adapter** around your rule code — `describe / reset / decision / step / observe`.
    A turn is split into **stages** with at most 64 actions each (macros allowed), so bots and LLM
    agents can play it. State must be immutable and all randomness must come from the seed.
-   See [docs/protocol.md](docs/protocol.md) and the [worked example](docs/adapter-vtuber-plan.md).
+   See [docs/protocol.md](https://github.com/digdagdac/seedplay/blob/main/docs/protocol.md) and the [worked example](https://github.com/digdagdac/seedplay/blob/main/docs/adapter-vtuber-plan.md).
 2. **Add `seedplay.config.json`** at your project root:
 
    ```json
@@ -69,8 +71,8 @@ node bin/seedplay.js sweep --project examples/toy-market --grid dishFatigue=0,0.
    }
    ```
 
-3. **Run** `node <seedplay>/bin/seedplay.js doctor --project .`, then `run` / `sweep` / `compare`
-   (or run `npm link` inside your SeedPlay clone if you want a local `seedplay` command on PATH).
+3. **Install and run** — `npm install --save-dev seedplay` in your game's folder, then
+   `npx seedplay doctor --project .`, followed by `run` / `sweep` / `compare`.
    Adapters can be ESM, CommonJS or UMD. Built-in policies: `random`, `greedy` (one-turn lookahead;
    `maxBranch` defaults to 16, configurable up to 64), `greedy:macro`; scripted personas are plain
    JS modules exporting `choose(ctx)`.
@@ -85,48 +87,50 @@ node bin/seedplay.js sweep --project examples/toy-market --grid dishFatigue=0,0.
 
 ## AI agents (MCP)
 
-`node <seedplay>/bin/seedplay.js mcp --project <dir>` is an MCP stdio server (MCP 2025-06-18) with
+`npx -y seedplay mcp --project <dir>` is an MCP stdio server (MCP 2025-06-18) with
 tools `describe_game`, `run_batch`, `sweep`, `compare_results`, `get_report`, `play_start`,
 `play_step`, `play_end`. Tool result text is truncated to an 18,000-byte JSON-escaped budget
 (leaving headroom for the JSON-RPC wrapper under 20,000 bytes); `play_step` pages actions 20 at a
 time, macros first.
 
-Until SeedPlay is on npm, point the client at your clone (`<seedplay>` below) and start it from the
-game's folder. If a client starts servers elsewhere, replace `.` with the absolute project path.
+`npx -y` uses the version installed in your game's folder, or downloads SeedPlay on first use. Start the
+client from the game's folder; if it starts servers elsewhere, replace `.` with the absolute project
+path. On Windows, if the client cannot start `npx`, set the command to `cmd` and put `"/c", "npx"` in
+front of the arguments.
 
 **Claude Code** — `.mcp.json` in the project (also read by Grok Build), or
-`claude mcp add seedplay -- node <seedplay>/bin/seedplay.js mcp --project .`
+`claude mcp add seedplay -- npx -y seedplay mcp --project .`
 
 ```json
-{ "mcpServers": { "seedplay": { "command": "node", "args": ["<seedplay>/bin/seedplay.js", "mcp", "--project", "."] } } }
+{ "mcpServers": { "seedplay": { "command": "npx", "args": ["-y", "seedplay", "mcp", "--project", "."] } } }
 ```
 
 **Codex CLI** — `~/.codex/config.toml`
 
 ```toml
 [mcp_servers.seedplay]
-command = "node"
-args = ["<seedplay>/bin/seedplay.js", "mcp", "--project", "."]
+command = "npx"
+args = ["-y", "seedplay", "mcp", "--project", "."]
 ```
 
 **Gemini CLI** — `.gemini/settings.json`
 
 ```json
-{ "mcpServers": { "seedplay": { "command": "node", "args": ["<seedplay>/bin/seedplay.js", "mcp", "--project", "."] } } }
+{ "mcpServers": { "seedplay": { "command": "npx", "args": ["-y", "seedplay", "mcp", "--project", "."] } } }
 ```
 
 **Cursor** — `.cursor/mcp.json`
 
 ```json
-{ "mcpServers": { "seedplay": { "command": "node", "args": ["<seedplay>/bin/seedplay.js", "mcp", "--project", "${workspaceFolder}"] } } }
+{ "mcpServers": { "seedplay": { "command": "npx", "args": ["-y", "seedplay", "mcp", "--project", "${workspaceFolder}"] } } }
 ```
 
 **Grok Build** — `.grok/config.toml` (project scope; applies after you trust the folder)
 
 ```toml
 [mcp_servers.seedplay]
-command = "node"
-args = ["<seedplay>/bin/seedplay.js", "mcp", "--project", "."]
+command = "npx"
+args = ["-y", "seedplay", "mcp", "--project", "."]
 startup_timeout_sec = 120
 ```
 
@@ -144,9 +148,9 @@ notes ask *"does the late game feel repetitive?"*. The game ships a SeedPlay ada
 actions. 1,000 seeds × 3 policies (`careful` = the game's own test bot, `trend`, `random`) run in
 about 60 s on 8 workers; `doctor` passes with 0 trace mismatches.
 
-![Before/after comparison report for the VTuber game](docs/demo/vtuber-compare-1000.png)
+![Before/after comparison report for the VTuber game](https://raw.githubusercontent.com/digdagdac/seedplay/main/docs/demo/vtuber-compare-1000.png)
 
-What the **before** run showed ([full case study](demo/vtuber/README.md)):
+What the **before** run showed ([full case study](https://github.com/digdagdac/seedplay/blob/main/demo/vtuber/README.md)):
 
 - **Late-game stagnation** for every bot: stagnant quarters (relative `fans` growth `< 2%`, which
   includes small positive growth) rise from 1.2% → 21.6% (`careful`) and 7.0% → 23.3% (`trend`)
@@ -160,7 +164,7 @@ What the **before** run showed ([full case study](demo/vtuber/README.md)):
 
 The **after** run tried a candidate two-parameter change (`tierCeilingScale=1.5`, `tierNeedScale=0.7`)
 ([compare report](https://htmlpreview.github.io/?https://github.com/digdagdac/seedplay/blob/main/docs/demo/vtuber-compare-1000.html),
-[HTML](docs/demo/vtuber-compare-1000.html), [Markdown](docs/demo/vtuber-compare-1000.md)): late stagnation fell for the tier-climbing `trend`
+[HTML](https://github.com/digdagdac/seedplay/blob/main/docs/demo/vtuber-compare-1000.html), [Markdown](https://github.com/digdagdac/seedplay/blob/main/docs/demo/vtuber-compare-1000.md)): late stagnation fell for the tier-climbing `trend`
 player (23.3% → 18.5%) but **rose** for `careful` (21.6% → 27.1%), while the ending collapse and the
 Q31 spike (97.6% for `careful`, 84.4% for `trend`) barely moved. So this constant change alone did
 not resolve late repetition across personas; investigating the storyline/ending structure and testing
@@ -176,7 +180,7 @@ playtest decides.
   language-neutral stdio host are planned for v0.2.
 - **Bots are not players.** `greedy` is a one-turn lookahead and can be slow (≈ 15 s per episode on
   the VTuber game); personas are as good as you write them. Metrics flag candidate causes, not fun.
-- **Not on npm yet**, early API (`0.x`), small project maintained part-time.
+- **Early API** (`0.x`), small project maintained part-time.
 
 ## Trust boundary
 
@@ -184,8 +188,8 @@ SeedPlay **executes your project's code** (adapter, scripted policies, game rule
 permissions, like `npm test`. Do not run it on untrusted repositories or fork PRs. `worker_threads`
 are for parallelism and to hard-stop hung code — **not a sandbox**. Config paths must resolve
 (realpath) inside `--project`; files are written only under `<project>/.seedplay/`; the core makes
-no network requests. Details: [docs/design.md §7](docs/design.md#7-trust-boundary-and-security),
-[SECURITY.md](SECURITY.md).
+no network requests. Details: [docs/design.md §7](https://github.com/digdagdac/seedplay/blob/main/docs/design.md#7-trust-boundary-and-security),
+[SECURITY.md](https://github.com/digdagdac/seedplay/blob/main/SECURITY.md).
 
 ## Prior art
 
@@ -198,7 +202,7 @@ no network requests. Details: [docs/design.md §7](docs/design.md#7-trust-bounda
 | Unity Editor MCP servers, playcaller | yes (running editor/UI) | no | UI-level |
 | **SeedPlay** | **yes (adapter over rule functions)** | **yes** | **yes, bounded stages** |
 
-More in [docs/design.md §8](docs/design.md#8-prior-art).
+More in [docs/design.md §8](https://github.com/digdagdac/seedplay/blob/main/docs/design.md#8-prior-art).
 
 ## Roadmap
 
@@ -211,11 +215,13 @@ More in [docs/design.md §8](docs/design.md#8-prior-art).
 ## Contributing
 
 Bug reports, adapters for your own games, personas, metrics and docs are welcome — start with
-[CONTRIBUTING.md](CONTRIBUTING.md) ([한국어](CONTRIBUTING.ko.md)) and
-[docs/good-first-issues.md](docs/good-first-issues.md). Please follow the
-[Code of Conduct](CODE_OF_CONDUCT.md).
+[CONTRIBUTING.md](https://github.com/digdagdac/seedplay/blob/main/CONTRIBUTING.md) ([한국어](https://github.com/digdagdac/seedplay/blob/main/CONTRIBUTING.ko.md)) and
+[docs/good-first-issues.md](https://github.com/digdagdac/seedplay/blob/main/docs/good-first-issues.md). Please follow the
+[Code of Conduct](https://github.com/digdagdac/seedplay/blob/main/CODE_OF_CONDUCT.md).
 
 ```sh
+git clone https://github.com/digdagdac/seedplay
+cd seedplay
 npm ci     # dev dependencies only (official MCP SDK client for conformance tests, TypeScript for type checks)
 npm test
 ```

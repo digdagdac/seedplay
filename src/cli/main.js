@@ -114,6 +114,8 @@ function progressPrinter() {
 }
 
 export async function main(argv) {
+  // Before parseArgs, which would read --version as an option that needs a value.
+  if (argv[0] === '--version') { console.log(SEEDPLAY_VERSION); return 0; }
   let args;
   try { args = parseArgs(argv); } catch (e) { console.error(e.message); return 64; }
   const cmd = args._[0];
